@@ -6,6 +6,6 @@ SRC = 'C:/dev/sa2-concept42/src/'
 DST = 'C:/dev/sa2-build/_source/pages/'
 for f in ['index', 'services', 'consult', 'forge', 'forge-arcane-ledger', 'crew', 'alchemist', 'credentials', 'mission']:
     shutil.copyfile(SRC + f + '.html', DST + f + '.html')
-for step in ['production-pass.py', 'make-grimoire.py', 'philosophy-pass.py', 'round2-pass.py', 'lab2d-pass.py', 'decisions-pass.py']:
+for step in ['production-pass.py', 'make-grimoire.py', 'philosophy-pass.py', 'round2-pass.py', 'lab2d-pass.py', 'decisions-pass.py', 'purpose-pass.py']:
     subprocess.run([sys.executable, 'C:/dev/sa2-build/_source/tools/' + step], check=True)
 print('sources prepared')

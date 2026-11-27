@@ -1,0 +1,36 @@
+# Founder correction (Billy, Nov 27, 2026): Stacked Alchemist is a business first. It supports his family and gives
+# everyday people and small businesses an affordable alternative to big agencies. The END GOAL it builds toward is a
+# separate 501(c)(3) and communities in all 50 states: a safe home for people who fell through the cracks, veterans and
+# everyday people alike. The site must not say the business itself exists "for" them. Personal history stays private.
+P = 'C:/dev/sa2-build/_source/pages/'
+def edit(name, old, new):
+    t = open(P + name, encoding='utf-8').read(); assert t.count(old) == 1, (name, old[:80])
+    open(P + name, 'w', encoding='utf-8').write(t.replace(old, new)); print('edited', name)
+
+# Home: hero motto and the Mission card
+edit('index.html', '<p class="motto">Built for the ones who fell through the cracks.</p>',
+     '<p class="motto">Built for the little guy. Building toward something bigger.</p>')
+edit('index.html', 'For the ones who fell through the cracks, beginning with displaced veterans: a place to live, rebuild and regain independence. The long-term goal is sustainable residential communities across the United States.',
+     'The goal behind the business: a home for the ones who fell through the cracks, veterans and everyday people alike. Communities in all 50 states where people can live, rebuild and simply be themselves.')
+
+# Alchemist: why any of this exists (his order of priorities, in his terms)
+edit('alchemist.html', '<h2 id="why-h">Built for the ones who <span class="g">fell through the cracks.</span></h2>',
+     '<h2 id="why-h">Built for my family. <span class="g">Building toward something bigger.</span></h2>')
+edit('alchemist.html', "<p>Most of us carry things we never talk about, because there's nowhere safe to put them. That's why I'm working toward a place for displaced veterans to live and rebuild, why I'm rebuilding Vault along the way, and why the products I build fund that mission. It's also how I take care of my family. Both things are true.</p>",
+     "<p>First and foremost, Stacked Alchemist is how I provide for my family. It's also my answer to an industry that prices ordinary people out: if you aren't comfortable building with AI yourself and can't afford a big agency, you should still be able to get something good built.</p>\n"
+     "      <p>The end goal is bigger than the business. Most of us carry things we never talk about, because there's nowhere safe to put them. I've watched veterans get left by the wayside, and I've seen how hard it is to climb back without an address or a chance to learn new skills. One day I want to start a nonprofit and build communities in every state where people who fell through the cracks, veterans and everyday people alike, have a safe place to live and simply be themselves. Vault is part of that path, and the work I do here is how I'll get there.</p>")
+
+# Mission: the business funds the goal; the goal is homes in all 50 states
+M = 'mission.html'
+edit(M, '"desc":"The mission of Stacked Alchemist: a place for people who have fallen through the cracks, beginning with displaced veterans, to live, rebuild their lives, regain indep',
+     '"desc":"The goal Stacked Alchemist is building toward: a home for people who have fallen through the cracks, veterans and everyday people alike, to live, rebuild their lives, regain indep')
+edit(M, '<p class="lede">The mission of Stacked Alchemist is to give people who have fallen through the cracks, beginning with displaced veterans, a place to live, rebuild their lives, regain independence and feel alive again.</p>',
+     '<p class="lede">Stacked Alchemist is a business first: it supports my family and gives everyday people and small businesses an affordable way to get things built. This is the goal it is building toward: a home for the people who fell through the cracks, veterans and everyday people alike, where they can live, rebuild their lives, regain independence and feel alive again.</p>')
+edit(M, '<p>The long-term goal is sustainable residential communities across the United States.</p>',
+     '<p>The long-term goal: communities in all 50 states, together giving thousands of people a safe place to live and simply be themselves.</p>')
+edit(M, '<h3>Residential communities</h3><p>Sustainable communities across the United States, built in phases.</p>',
+     '<h3>Communities in every state</h3><p>A safe place to live and be yourself, in all 50 states, built in phases.</p>')
+edit(M, 'where displaced veterans can find stability, dignity, opportunity and a place to call home.',
+     'where veterans and others who have fallen through the cracks can find stability, dignity, opportunity and a place to call home.')
+edit(M, '<tr><td>Mission vision</td><td>Residential communities</td></tr>',
+     '<tr><td>Mission vision</td><td>Communities in all 50 states</td></tr>')

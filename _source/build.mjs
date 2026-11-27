@@ -127,7 +127,7 @@ function notice(meta) {
 const FOOTER = () => `<footer class="site-footer"><div class="wrap">
 <div class="foot-grid">
 <div><a class="brand" href="index.html">${MARK}<span><b>STACKED ALCHEMIST</b><small>Est. 2026 · Mesa, Arizona</small></span></a>
-<p>Human vision. Artificial intelligence. Real engineering. Built for the ones who fell through the cracks.</p></div>
+<p>Human vision. Artificial intelligence. Real engineering. Built for the little guy, building toward something bigger.</p></div>
 <div><h2>Work</h2><ul role="list"><li><a href="services.html">Services</a></li><li><a href="services.html#blueprint">The Blueprint (Services)</a></li><li><a href="forge.html">The Forge</a></li><li><a href="consult.html">Consult the Alchemist</a></li></ul></div>
 <div><h2>People</h2><ul role="list"><li><a href="crew.html">The Crew</a></li><li><a href="alchemist.html">The Alchemist</a></li><li><a href="credentials.html">Scholar's Archive</a></li><li><a href="grimoire.html">The Grimoire</a></li><li><a href="mission.html">The Mission</a></li></ul></div>
 <div><h2>Explore</h2><ul role="list"><li><a href="evolution.html">Evolution Log</a></li><li><a href="${ALCHEMY}">Alchemy AI ↗</a></li>${CFG.creativeLabPublic ? `<li><a href="${LAB}">Creative Lab</a></li>` : ''}<li><a href="mission.html#get-involved">Get Involved</a></li><li><a href="${CFG.social.github}">GitHub</a></li><li><a href="${CFG.social.linkedin}">LinkedIn</a></li></ul></div>
@@ -195,6 +195,32 @@ for (const f of fs.readdirSync(PAGES).filter((x) => x.endsWith('.html'))) {
   fs.writeFileSync(out, html);
   built.push({ src: f, out: outFile(f, meta), route, noindex: !!meta.noindex });
   console.log('built', f, '->', outFile(f, meta));
+}
+
+// ---------- Creative Lab: the site header (2D Lab) and the site menu (3D hall), from the same NAV ----------
+// The Lab pages carry marked slots; this fills them so the Lab never drifts from the rest of the site.
+{
+  const markLab = (s) => s.replace(/<a class="nav-lab" href="\/creative-lab\/">/g, '<a class="nav-lab" href="/creative-lab/" aria-current="page">')
+    .replace(/<a href="\/creative-lab\/" class="nav-lab">/g, '<a href="/creative-lab/" class="nav-lab" aria-current="page">');
+  const full = markLab(rewriteLinks(header('lab', 'creative-lab/index.html')).replace(/^<a class="skip"[^\n]*\n/, ''));
+  const menu = full.match(/<details class="menu">[\s\S]*?<\/details>/)[0];
+  for (const [file, slot, html] of [['creative-lab/index.html', 'site-header', `<div class="sa-site">${full}</div>`],
+                                     ['creative-lab/hall.html', 'site-menu', `<div class="sa-site sa-menu-only">${menu}</div>`]]) {
+    const p = path.join(ROOT, file), t = fs.readFileSync(p, 'utf8');
+    const re = new RegExp(`<!-- ${slot}:start -->[\\s\\S]*?<!-- ${slot}:end -->`);
+    if (!re.test(t)) throw new Error(`${file}: missing <!-- ${slot}:start/end --> slot`);
+    fs.writeFileSync(p, t.replace(re, `<!-- ${slot}:start -->${html}<!-- ${slot}:end -->`));
+    console.log('lab chrome', file);
+  }
+  // The 2D Lab gets the header styles inside gallery.css (one render-blocking request instead of two; LCP budget).
+  const g = path.join(ROOT, 'creative-lab/gallery.css'), sh = fs.readFileSync(path.join(ROOT, 'creative-lab/site-header.css'), 'utf8');
+  const NL = String.fromCharCode(10);
+  const START = '/* site-header:start */', END = '/* site-header:end */';
+  let gt = fs.readFileSync(g, 'utf8');
+  const a = gt.indexOf(START), z = gt.indexOf(END);
+  if (a !== -1 && z !== -1) gt = gt.slice(0, a) + gt.slice(z + END.length);
+  gt = gt.replace(/\s*$/, '') + NL;
+  fs.writeFileSync(g, gt + START + ' /* copied from site-header.css by _source/build.mjs; edit that file */' + NL + sh + END + NL);
 }
 
 // ---------- redirect stubs for retired URLs (GitHub Pages has no server redirects) ----------

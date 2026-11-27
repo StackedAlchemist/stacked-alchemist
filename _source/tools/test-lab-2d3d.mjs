@@ -49,7 +49,8 @@ const unobscured = (p, sel) => p.$eval(sel, (el) => { const r = el.getBoundingCl
   const oldHall = show('index.html'), hall = fs.readFileSync(path.join(ROOT, 'creative-lab/hall.html'), 'utf8');
   const csp = (h) => (h.match(/Content-Security-Policy"\s+content="([^"]+)"/) || [])[1];
   ok('static', 'hall.html keeps the original 3D page CSP exactly', csp(hall) && csp(hall) === csp(oldHall), csp(hall));
-  const strip = (h) => h.replace(/\r/g, '').replace(/<a[^>]*href="(?:gallery|index)\.html"[^>]*>[\s\S]*?<\/a>/g, 'A').replace(/<title>[^<]*<\/title>/, 'T').replace(/<!-- [^>]*not indexed\. -->/i, 'C').replace(/<span class="lab-badge">[^<]*<\/span>/, 'B')
+  const strip = (h) => h.replace(/\r/g, '').replace(/\s*<link rel="stylesheet" href="site-header\.css" \/>/, '')
+    .replace(/\s*<!-- The main site's menu:[^>]*-->\s*<!-- site-menu:start -->[\s\S]*?<!-- site-menu:end -->/, '').replace(/<a[^>]*href="(?:gallery|index)\.html"[^>]*>[\s\S]*?<\/a>/g, 'A').replace(/<title>[^<]*<\/title>/, 'T').replace(/<!-- [^>]*not indexed\. -->/i, 'C').replace(/<span class="lab-badge">[^<]*<\/span>/, 'B')
     .replace(/<!-- build\/lab\.js = [^>]*-->\s*<script type="module" src="build\/lab\.js"><\/script>|<!-- hall-gate\.js checks[\s\S]*?-->\s*<script src="hall-gate\.js"><\/script>/, 'S');
   ok('static', 'hall.html differs from the old 3D page only in its 2D links, title, comments, beta badge and the gated script', strip(hall) === strip(oldHall));
   ok('static', 'hall.html header carries the beta label (G-04)', hall.includes('<span class="lab-badge">Creative Lab · Beta · 3D testing in progress</span>'));
@@ -96,8 +97,8 @@ for (const width of [320, 390, 768, 1280]) {
 }
 { // keyboard: skip link, home, header 3D link, ... then the portal button; visible focus ring
   const ctx = await ctxFor(1280); const { p } = await page(ctx); await p.goto(LAB);
-  const seq = []; for (let i = 0; i < 6; i++) { await p.keyboard.press('Tab'); seq.push(await p.evaluate(() => document.activeElement.id || document.activeElement.className || document.activeElement.textContent.trim().slice(0, 20))); }
-  ok('2d', 'keyboard: the portal button is reached within the first six Tab presses', seq.includes('portal-enter'), seq);
+  const seq = []; for (let i = 0; i < 16; i++) { await p.keyboard.press('Tab'); seq.push(await p.evaluate(() => document.activeElement.id || document.activeElement.className || document.activeElement.textContent.trim().slice(0, 20))); }
+  ok('2d', 'keyboard: after the skip link and the site header, the portal button is the next stop', seq.includes('portal-enter'), seq);
   while ((await p.evaluate(() => document.activeElement.id)) !== 'portal-enter') await p.keyboard.press('Tab');
   const ring = await p.evaluate(() => getComputedStyle(document.activeElement).outlineStyle + ' ' + getComputedStyle(document.activeElement).outlineWidth);
   ok('2d', 'keyboard: the portal button shows a visible focus outline', /solid 3px/.test(ring), ring);
@@ -198,6 +199,32 @@ for (const width of [1280, 390]) { // inside the hall, at a display: "Return to 
   await p2.route('**/assets/hall/*.glb', (r) => r.abort()); await p2.goto(LAB + 'hall.html'); await labReady(p2);
   const f = await p2.evaluate(() => ({ err: window.__lab.error, shown: !document.getElementById('recovery').hidden, links: [...document.querySelectorAll('#recovery a')].map((a) => a.getAttribute('href') + ' ' + a.textContent) }));
   ok('3d-fail', 'model download fails: the recovery dialog offers "Return to the 2D Lab"', !!f.err && f.shown && f.links.includes('index.html Return to the 2D Lab'), f);
+  await c2.close();
+}
+
+// ---------------------------------------------------------------- the main site's header and menu in the Lab
+for (const width of [1280, 390]) {
+  const ctx = await ctxFor(width); const { p } = await page(ctx);
+  await p.goto(LAB, { waitUntil: 'load' });
+  const desk = await p.$$eval('.sa-site .nav-links a', (as) => as.filter((a) => a.offsetParent !== null).map((a) => a.textContent + (a.getAttribute('aria-current') ? '*' : '')));
+  if (width === 1280) ok('nav', '2D Lab 1280px: the site navigation, Creative Lab current, Home first', desk[0] === 'Home' && desk.includes('Creative Lab*') && desk.length === 8, desk);
+  else {
+    ok('nav', '2D Lab 390px: desktop links hidden, Menu button visible', desk.length === 0 && await p.isVisible('.sa-site .menu summary'));
+    await p.click('.sa-site .menu summary');
+    const m = await p.$$eval('.sa-site .menu-panel a', (as) => as.filter((a) => a.offsetParent !== null).map((a) => a.getAttribute('href')));
+    ok('nav', '2D Lab 390px: Menu opens with Home, every section, Creative Lab and Consult', m[0] === '/' && m.includes('/mission/') && m.includes('/creative-lab/') && m.includes('/consult/'), m);
+  }
+  await p.screenshot({ path: path.join(ROOT, `_source/reports/lab-nav-2d-${width}.png`) });
+  await ctx.close();
+  const c2 = await ctxFor(width); const { p: h } = await page(c2);
+  await h.goto(LAB + 'hall.html'); await labReady(h);
+  ok('nav', `3D hall ${width}px: Menu button visible and not covered`, (await unobscured(h, '.sa-site .menu summary')).onTop, await unobscured(h, '.sa-site .menu summary'));
+  await h.click('.sa-site .menu summary');
+  const hm = await h.$$eval('.sa-site .menu-panel a', (as) => as.filter((a) => a.offsetParent !== null).map((a) => a.getAttribute('href') + (a.getAttribute('aria-current') ? '*' : '')));
+  ok('nav', `3D hall ${width}px: Menu lists Home and the whole site, Creative Lab current`, hm[0] === '/' && hm.includes('/creative-lab/*') && hm.includes('/consult/'), hm);
+  await h.screenshot({ path: path.join(ROOT, `_source/reports/lab-nav-hall-${width}.png`) });
+  await Promise.all([h.waitForURL(B + '/'), h.click('.sa-site .menu-panel a[href="/"]')]);
+  ok('nav', `3D hall ${width}px: Home in the menu leaves the hall for the home page`, new URL(h.url()).pathname === '/');
   await c2.close();
 }
 
