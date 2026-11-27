@@ -30,7 +30,7 @@
       <span class="lab-wordmark__text">Stacked<br />Alchemist</span>
     </a>
     <div class="lab-header__right">
-      <span class="lab-badge">Creative Lab · Interactive Showroom</span>
+      <span class="lab-badge">Creative Lab · Beta · 3D testing in progress</span>
       <a class="skip3d" href="index.html"><span aria-hidden="true">←</span> Return to 2D</a>
     </div>
   </header>
@@ -226,7 +226,8 @@
   </div>
   <noscript><p class="nojs">The 3D Creative Lab needs JavaScript and WebGL. <a href="index.html">Return to the 2D Lab</a>, which works without either.</p></noscript>
 
-  <!-- build/lab.js = src/ + vendored three, bundled and minified by tools/build-js.mjs -->
-  <script type="module" src="build/lab.js"></script>
+  <!-- hall-gate.js checks WebGL 2, then loads build/lab.js (src/ + vendored three, bundled by tools/build-js.mjs).
+       Without WebGL 2 the bundle is never requested and the 2D Lab is offered instead. -->
+  <script src="hall-gate.js"></script>
 </body>
 </html>

@@ -21,7 +21,7 @@ async function ctxFor(width, extra = {}) {
   const mobile = width < 700;
   return b.newContext({ viewport: { width, height: mobile ? 844 : 900 }, deviceScaleFactor: mobile ? 2 : 1, isMobile: mobile, hasTouch: mobile, ...extra });
 }
-async function page(ctx, { noWebGL2 = false } = {}) {
+async function page(ctx, { noWebGL2 = false, noWebGL2Api = false } = {}) {
   const p = await ctx.newPage();
   const log = { reqs: [], errors: [], csp: [], offsite: [] };
   await p.route('**/*', (r) => { const u = r.request().url(); if (u.startsWith(B) || u.startsWith('blob:') || u.startsWith('data:')) return r.continue(); log.offsite.push(u); return r.abort(); });
@@ -29,6 +29,9 @@ async function page(ctx, { noWebGL2 = false } = {}) {
   p.on('response', async (r) => { if (r.url().startsWith(B)) { const h = await r.allHeaders().catch(() => ({})); log.reqs.push({ url: r.url(), bytes: Number(h['content-length'] || 0) }); } });
   p.on('pageerror', (e) => log.errors.push(String(e)));
   p.on('console', (m) => { if (m.type() === 'error') log.errors.push(m.text()); if (/Content Security Policy/i.test(m.text())) log.csp.push(m.text()); });
+  await p.addInitScript(() => { window.__gl2 = 0; const g = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (t, ...a) { if (t === 'webgl2') window.__gl2++; return g.call(this, t, ...a); }; });
+  if (noWebGL2Api) await p.addInitScript(() => { delete window.WebGL2RenderingContext; });
   if (noWebGL2) await p.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return t === 'webgl2' ? null : g.call(this, t, ...a); }; });
   return { p, log };
 }
@@ -46,8 +49,12 @@ const unobscured = (p, sel) => p.$eval(sel, (el) => { const r = el.getBoundingCl
   const oldHall = show('index.html'), hall = fs.readFileSync(path.join(ROOT, 'creative-lab/hall.html'), 'utf8');
   const csp = (h) => (h.match(/Content-Security-Policy"\s+content="([^"]+)"/) || [])[1];
   ok('static', 'hall.html keeps the original 3D page CSP exactly', csp(hall) && csp(hall) === csp(oldHall), csp(hall));
-  const strip = (h) => h.replace(/\r/g, '').replace(/<a[^>]*href="(?:gallery|index)\.html"[^>]*>[\s\S]*?<\/a>/g, 'A').replace(/<title>[^<]*<\/title>/, 'T').replace(/<!-- [^>]*not indexed\. -->/i, 'C');
-  ok('static', 'hall.html differs from the old 3D page only in its 2D links, title and one comment', strip(hall) === strip(oldHall));
+  const strip = (h) => h.replace(/\r/g, '').replace(/<a[^>]*href="(?:gallery|index)\.html"[^>]*>[\s\S]*?<\/a>/g, 'A').replace(/<title>[^<]*<\/title>/, 'T').replace(/<!-- [^>]*not indexed\. -->/i, 'C').replace(/<span class="lab-badge">[^<]*<\/span>/, 'B')
+    .replace(/<!-- build\/lab\.js = [^>]*-->\s*<script type="module" src="build\/lab\.js"><\/script>|<!-- hall-gate\.js checks[\s\S]*?-->\s*<script src="hall-gate\.js"><\/script>/, 'S');
+  ok('static', 'hall.html differs from the old 3D page only in its 2D links, title, comments, beta badge and the gated script', strip(hall) === strip(oldHall));
+  ok('static', 'hall.html header carries the beta label (G-04)', hall.includes('<span class="lab-badge">Creative Lab · Beta · 3D testing in progress</span>'));
+  const gate = fs.readFileSync(path.join(ROOT, 'creative-lab/hall-gate.js'), 'utf8');
+  ok('static', 'hall-gate.js loads build/lab.js only after a WebGL 2 check, and makes no other request (G-01)', /getContext\('webgl2'\)/.test(gate) && /s\.src = 'build\/lab\.js'/.test(gate) && !/(fetch|XMLHttpRequest|sendBeacon|import\(|Storage)/.test(gate));
   const idx = fs.readFileSync(path.join(ROOT, 'creative-lab/index.html'), 'utf8');
   ok('static', '2D Lab CSP allows same-origin script only; no connect, frames or forms', /script-src 'self';/.test(idx) && /connect-src 'none'/.test(idx) && /frame-src 'none'/.test(idx) && /form-action 'none'/.test(idx) && !/unsafe/.test(csp(idx)));
   ok('static', '2D Lab has no link or preload to any 3D asset (only its own fonts are preloaded)', !/(build\/lab\.js|assets\/hall|\.glb|\.hdr|modulepreload|rel="prefetch")/.test(idx) && [...idx.matchAll(/<link rel="preload"[^>]*>/g)].every((m) => /as="font"/.test(m[0])));
@@ -75,7 +82,7 @@ for (const width of [320, 390, 768, 1280]) {
   ok('2d', `${width}px: hero backdrop is the real hall render, ${width < 700 ? 'portrait' : 'landscape'} version, loaded`, inv.heroLoaded && (width < 700 ? /^lab-hall-portrait-860\.avif$/ : /^lab-hall-(1280|1920|2560)\.avif$/).test(inv.hero), inv.hero);
   ok('2d', `${width}px: 3D entry is labelled as beta and points to hall.html`, inv.href === 'hall.html' && /Beta/.test(inv.badge), inv);
   ok('2d', `${width}px: "Open the 3D portal" button is on the first screen and at least 44 px tall`, inv.btnBottom <= inv.vh && inv.btnH >= 44, inv);
-  ok('2d', `${width}px: capability check ran (WebGL 2 available here)`, inv.check === 'Your device supports the 3D hall.', inv.check);
+  ok('2d', `${width}px: capable device: no warning shown, and no WebGL context created during page load`, inv.check === '' && await p.evaluate(() => window.__gl2) === 0, { check: inv.check, gl2: await p.evaluate(() => window.__gl2) });
   ok('2d', `${width}px: no console errors or CSP violations; nothing off-site`, !log.errors.length && !log.csp.length && !log.offsite.length, [log.errors, log.csp, log.offsite]);
   if (width === 390 || width === 1280) {
     await p.screenshot({ path: path.join(ROOT, `_source/reports/lab-2d-${width}.png`) });
@@ -99,11 +106,21 @@ for (const width of [320, 390, 768, 1280]) {
   await ctx.close();
 }
 { // no WebGL 2: the invitation explains and hides the button, and nothing 3D loads
-  const ctx = await ctxFor(390); const { p, log } = await page(ctx, { noWebGL2: true }); await p.goto(LAB, { waitUntil: 'load' }); await p.waitForTimeout(800);
+  // (a) the WebGL 2 API is missing entirely: the portal closes at page load
+  { const c0 = await ctxFor(390); const { p: p0 } = await page(c0, { noWebGL2Api: true }); await p0.goto(LAB, { waitUntil: 'load' });
+    const s0 = await p0.evaluate(() => ({ live: document.querySelectorAll('a[href="hall.html"]').length, msg: document.getElementById('portal-check').textContent }));
+    ok('2d-nogl', 'no WebGL 2 API: every hall link removed at load, with an explanation', s0.live === 0 && /can’t open the 3D portal/.test(s0.msg), s0); await c0.close(); }
+  // (b) the API exists but a context cannot be created: checked when the visitor chooses 3D, and they stay in 2D
+  const ctx = await ctxFor(390); const { p, log } = await page(ctx, { noWebGL2: true }); await p.goto(LAB, { waitUntil: 'load' });
+  await p.click('#portal-enter'); await p.waitForTimeout(800);
+  ok('2d-nogl', 'context unavailable: choosing 3D keeps the visitor in 2D', new URL(p.url()).pathname === '/creative-lab/', p.url());
   const s = await p.evaluate(() => ({ cls: document.getElementById('portal').className, hidden: document.getElementById('portal-enter').hidden, visible: document.getElementById('portal-enter').getBoundingClientRect().height > 0,
     disabled: document.getElementById('portal-enter').getAttribute('aria-disabled'), href: document.getElementById('portal-enter').getAttribute('href'), msg: document.getElementById('portal-check').textContent }));
   ok('2d-nogl', 'without WebGL 2: the button is hidden and unfocusable, with an explanation', s.cls.includes('is-unavailable') && s.hidden && !s.visible && s.disabled === 'true' && s.href === null && /can\u2019t open the 3D portal/.test(s.msg), s);
   ok('2d-nogl', 'without WebGL 2: no 3D requests, no errors', !urls(log).some((u) => THREE_D.test(u)) && !log.errors.length, log.errors);
+  const live = await p.$$eval('a[href="hall.html"]', (as) => as.length);
+  const shown = await p.$$eval('.g-3d, .g-footer a[aria-disabled]', (as) => as.filter((a) => a.getBoundingClientRect().height > 0).length);
+  ok('2d-nogl', 'without WebGL 2: no link into the hall remains (header pill and footer link hidden too) (G-01)', live === 0 && shown === 0, { live, shown });
   await ctx.close();
 }
 { // reduced motion: no pulsing glow, and the visitor is told the hall follows the setting
@@ -175,6 +192,7 @@ for (const width of [1280, 390]) { // inside the hall, at a display: "Return to 
   const s = await p.evaluate(() => ({ err: window.__lab.error, shown: !document.getElementById('no3d').hidden, focus: document.activeElement.getAttribute('href'), text: document.activeElement.textContent }));
   ok('3d-fail', 'no WebGL 2 in the hall: the 2D panel appears with "Return to the 2D Lab" focused', s.err === 'no-webgl2' && s.shown && s.focus === 'index.html' && s.text === 'Return to the 2D Lab', s);
   ok('3d-fail', 'no WebGL 2 in the hall: the 3D model is never downloaded', !urls(log).some((u) => /\.glb/.test(u)));
+  ok('3d-fail', 'no WebGL 2 in the hall: the 3D bundle and decoder are never requested (G-01)', !urls(log).some((u) => /\/creative-lab\/build\//.test(u)), urls(log).filter((u) => /build\//.test(u)));
   await ctx.close();
   const c2 = await ctxFor(1280); const { p: p2 } = await page(c2);
   await p2.route('**/assets/hall/*.glb', (r) => r.abort()); await p2.goto(LAB + 'hall.html'); await labReady(p2);

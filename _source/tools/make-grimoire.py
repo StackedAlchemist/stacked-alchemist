@@ -48,6 +48,7 @@ page = '''<!-- {"title":"The Grimoire · Writing by Billy Williams","desc":"Fict
 ''' + ''.join(f'''        <input type="radio" name="gf" id="gf-{k}" value="{k}"{' checked' if k == 'all' else ''}><label for="gf-{k}">{e(v)}</label>
 ''' for k, v in FILTERS) + '''      </div>
     </fieldset>
+    <script src="/assets/js/grimoire-filter.js" defer></script>
   </div>
 </section>
 

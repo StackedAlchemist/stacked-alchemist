@@ -107,3 +107,5 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px) 48px
    and shifted the hero by ~11 px when the fonts arrived (CLS 0.05) */
 .g-wordmark, .g-eyebrow, .portal__badge, .portal__eyebrow, .portal__enter { line-height: 1.3; }
 .lab-hero__body { justify-content: flex-start; padding-top: clamp(16px, 6vh, 72px); }
+/* links hidden by portal.js when this device cannot open the 3D hall (G-01): [hidden] must win over display rules */
+a[hidden] { display: none !important; }

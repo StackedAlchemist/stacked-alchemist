@@ -204,6 +204,14 @@ const STUBS = {
   'mission.html': { to: '/mission/', keepHash: true, hash: { '#compound': '#vision' } },
   'contact.html': { to: '/consult/', hash: { '#client': '/consult/#quick', '#early-access': '/mission/#vault-early-access', '#veteran': '/mission/#vault-early-access', '#supporter': '/mission/#get-involved' } },
 };
+// Without JavaScript the meta refresh always goes to r.to, so the body names every mapped destination too (review G-02).
+const STUB_LABELS = { '/consult/#quick': 'Consult the Alchemist: the quick project form', '/mission/#vault-early-access': 'Vault early access',
+  '/mission/#get-involved': 'Get involved with the Mission', '/mission/#vision': 'The Mission: the vision' };
+function stubLinks(r) {
+  const targets = [...new Set(Object.values(r.hash || {}).map((t) => (t.charAt(0) === '#' ? r.to + t : t)))];
+  if (!targets.length) return '';
+  return '<p>Looking for a specific section?</p><ul>' + targets.map((t) => `<li><a href="${t}">${STUB_LABELS[t] || SITE + t}</a></li>`).join('') + '</ul>';
+}
 for (const [file, r] of Object.entries(STUBS)) {
   const map = JSON.stringify(r.hash || {});
   const js = `(function(){var m=${map},h=location.hash,t=m[h];location.replace(t?(t.charAt(0)==='#'?'${r.to}'+t:t):'${r.to}'${r.keepHash ? '+h' : ''});})();`;
@@ -212,7 +220,7 @@ for (const [file, r] of Object.entries(STUBS)) {
 <meta name="robots" content="noindex"><link rel="canonical" href="${SITE}${r.to}">
 <meta http-equiv="refresh" content="0; url=${r.to}">
 <script>${js}</script>
-</head><body><p>This page moved to <a href="${r.to}">${SITE}${r.to}</a>.</p></body></html>
+</head><body><p>This page moved to <a href="${r.to}">${SITE}${r.to}</a>.</p>${stubLinks(r)}</body></html>
 `);
   console.log('stub', file, '->', r.to);
 }

@@ -177,11 +177,32 @@ for (const w of [1440, 820, 390, 360]) {
 }
 // 2e. Grimoire filter still works in production
 { const ctx = await b.newContext(ctxOpts(390)); const p = await newPage(ctx); await p.goto(B + '/grimoire/');
-  for (const [k, n] of [['all', 6], ['fiction', 1], ['poetry', 1], ['reflection', 3], ['devjournal', 1]]) { await p.click(`label[for=gf-${k}]`);
+  for (const [k, n] of [['all', 6], ['fiction', 1], ['poetry', 1], ['reflection', 3], ['devjournal', 1], ['mission', 0]]) { await p.click(`label[for=gf-${k}]`);
     const v = await p.$$eval('.post', (ps) => ps.filter((x) => x.offsetParent !== null).length); ok('grimoire', `filter ${k}`, v === n, v); }
+  // G-03: the Mission Journal shows its empty state, and /grimoire/#gf-mission (linked from Mission) opens with it selected
+  ok('grimoire', 'Mission Journal empty state visible', await p.$eval('.grim-empty[data-for=mission]', (e) => e.offsetParent !== null && /No Mission Journal entries yet/.test(e.textContent)));
+  { const q = await newPage(ctx); await q.goto(B + '/mission/'); const href = await q.$eval('a[href*="gf-mission"]', (a) => a.getAttribute('href'));
+    await q.goto(B + href); await q.waitForTimeout(300);
+    const s = await q.evaluate(() => ({ checked: document.getElementById('gf-mission').checked, empty: document.querySelector('.grim-empty[data-for=mission]').offsetParent !== null, shown: [...document.querySelectorAll('.post')].filter((x) => x.offsetParent !== null).length }));
+    ok('grimoire', `Mission link ${href} opens the Mission Journal filter`, href === '/grimoire/#gf-mission' && s.checked && s.empty && s.shown === 0, s); await q.close(); }
   const cwTitleLinks = await p.$$eval('.post', (ps) => ps.filter((x) => x.querySelector('details.cw') && x.querySelector('h3 a')).length);
   ok('grimoire', 'content-note posts reachable only through the note', cwTitleLinks === 0, cwTitleLinks); await ctx.close(); }
+// 2f. G-02: without JavaScript, each redirect stub names every mapped destination as a real link
+{ const ctx = await b.newContext({ ...ctxOpts(390), javaScriptEnabled: false }); const p = await ctx.newPage();
+  for (const [file, targets] of [['/contact.html', ['/consult/', '/consult/#quick', '/mission/#vault-early-access', '/mission/#get-involved']], ['/mission.html', ['/mission/', '/mission/#vision']], ['/about.html', ['/alchemist/']], ['/lab.html', ['/forge/']]]) {
+    // the meta refresh still fires without JS, so read the served HTML rather than the rendered page
+    const html = await (await ctx.request.get(B + file)).text();
+    const links = [...html.split('<body>')[1].matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+    ok('redirects', `no-JS stub ${file} links to ${targets.join(', ')}`, targets.every((t) => links.includes(t)), links); }
+  await ctx.close(); }
 await b.close();
+
+// 2g. G-07: Intake and Sanctum are byte-identical to production (pre-2.0) except Sanctum's one robots line
+{ const { execFileSync } = await import('node:child_process');
+  for (const [f, allowed] of [['intake.html', []], ['sanctum.html', ['+<meta name="robots" content="noindex, nofollow">']]]) {
+    const d = execFileSync('git', ['-C', ROOT, 'diff', '--no-color', '-U0', 'pre-2.0', '--', f], { encoding: 'utf8' }).split('\n')
+      .filter((l) => /^[-+]/.test(l) && !/^(---|\+\+\+) /.test(l)).map((l) => l.replace(/\r$/, ''));
+    ok('kept', `${f} unchanged from production except approved lines`, JSON.stringify(d) === JSON.stringify(allowed), d); } }
 
 fs.mkdirSync(path.join(ROOT, '_source/reports'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, '_source/reports/verify-release.json'), JSON.stringify(R, null, 1));
