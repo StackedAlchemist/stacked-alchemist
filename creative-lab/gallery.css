@@ -1,4 +1,4 @@
-/* 2D gallery: same tokens as the 3D Creative Lab, works without WebGL or JavaScript. */
+﻿/* 2D gallery: same tokens as the 3D Creative Lab, works without WebGL or JavaScript. */
 :root {
   --void: #07050d; --panel: #120b22; --gold: #e9c46f; --gold-hi: #ffe2a1; --violet: #9b4dff; --ink: #f4efe6; --ink-dim: #c9c0d6;
   --font-display: "Cinzel", Georgia, serif; --font-serif: "Cormorant Garamond", Georgia, serif; --font-ui: "Outfit", system-ui, sans-serif;
@@ -65,3 +65,45 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px) 48px
   color: #1a0f04; background: linear-gradient(180deg, #ffe2a1, #e9b44c); border: 1px solid #fff0c8; text-decoration: none; }
 .concept__demo-link:hover { background: linear-gradient(180deg, #fff0c8, #f0c46a); }
 .concept__demo-link:focus-visible { outline: 3px solid #fffaf0; outline-offset: 3px; }
+
+/* Hero and 3D invitation (Nov 27, 2026). The 2D Lab is the default entrance; the 3D hall (hall.html) loads only when
+   chosen here. The backdrop is a still rendered by the real 3D hall, so visitors see what they are invited into. */
+.lab-hero { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: min(100svh, 1000px); }
+.lab-hero__art, .lab-hero__art img { position: absolute; inset: 0; z-index: -2; display: block; width: 100%; height: 100%; object-fit: cover; }
+.lab-hero::after { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(7,5,13,.7) 0%, rgba(7,5,13,.2) 22%, rgba(7,5,13,.25) 62%, var(--void) 100%); }
+.lab-hero .g-header { position: relative; }
+.lab-hero__body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px clamp(16px, 4vw, 48px) 64px; }
+.lab-hero__body h1 { text-shadow: 0 2px 24px rgba(0,0,0,.8); }
+.lab-hero__body .g-eyebrow { text-shadow: 0 1px 12px rgba(0,0,0,.9); }
+.g-intro--list { padding-top: 8px; }
+.portal { max-width: 720px; margin: 22px auto 0; padding: clamp(24px, 4vw, 40px) clamp(18px, 4vw, 40px); border-radius: 22px; text-align: center;
+  border: 1px solid rgba(233,196,111,.55); background: rgba(10,6,20,.74);
+  box-shadow: 0 0 0 1px rgba(155,77,255,.3), 0 24px 70px rgba(0,0,0,.55), 0 0 60px rgba(155,77,255,.25); }
+.portal__badge { display: inline-block; margin: 0; padding: 4px 12px; border-radius: 999px; background: var(--gold); color: #120a02;
+  font: 600 12px var(--font-ui); letter-spacing: .08em; text-transform: uppercase; }
+.portal__eyebrow { margin: 16px 0 0; font: 600 13px var(--font-display); letter-spacing: .32em; text-transform: uppercase; color: var(--gold-hi); }
+.portal h2 { max-width: 28ch; margin: 8px auto 10px; font: 700 clamp(24px, 3.4vw, 36px)/1.15 var(--font-serif); color: #fffaf0; }
+.portal__lede { max-width: 46ch; margin: 0 auto 22px; color: #ece4f5; }
+.portal__enter { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 13px 28px; border-radius: 999px;
+  background: linear-gradient(135deg, var(--gold-hi), var(--gold) 55%, #c9953f); color: #120a02; text-decoration: none;
+  font: 700 16px var(--font-ui); letter-spacing: .03em; box-shadow: 0 0 0 4px rgba(155,77,255,.35), 0 0 28px rgba(155,77,255,.55); }
+.portal__enter:hover { box-shadow: 0 0 0 4px rgba(255,226,161,.55), 0 0 40px rgba(155,77,255,.8); }
+.portal__enter:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.portal__enter[hidden], .portal.is-unavailable .portal__enter { display: none; }
+.portal__warn { margin: 18px auto 0; font: italic 500 clamp(17px, 2.2vw, 20px)/1.4 var(--font-serif); color: var(--gold-hi); }
+.portal__facts { max-width: 58ch; margin: 12px auto 0; font-size: 14px; color: #ddd4ea; }
+.portal__check { max-width: 58ch; margin: 10px auto 0; font-size: 14px; color: #fffaf0; }
+.portal__check { min-height: 1.6em; }  /* reserved so the device-check message causes no layout shift */
+@media (prefers-reduced-motion: no-preference) {
+  .portal__enter { animation: portal-glow 3.2s ease-in-out infinite; }
+  @keyframes portal-glow { 50% { box-shadow: 0 0 0 6px rgba(155,77,255,.45), 0 0 46px rgba(155,77,255,.75); } }
+}
+@media (max-width: 700px) {
+  .portal { background: rgba(10,6,20,.6); }
+  .portal h2, .portal__lede, .portal__facts { text-shadow: 0 1px 10px rgba(7,5,13,.95); }
+}
+/* explicit line heights: the font shorthand resets them to "normal", which differs between fallback and web fonts
+   and shifted the hero by ~11 px when the fonts arrived (CLS 0.05) */
+.g-wordmark, .g-eyebrow, .portal__badge, .portal__eyebrow, .portal__enter { line-height: 1.3; }
+.lab-hero__body { justify-content: flex-start; padding-top: clamp(16px, 6vh, 72px); }

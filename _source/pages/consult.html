@@ -1,0 +1,53 @@
+<!-- {"title":"Consult the Alchemist · Start a project","desc":"Tell Billy what you're building: send a quick note, or complete the five-step project brief.","active":"consult"} -->
+
+<section class="page-hero" aria-labelledby="ph">
+  {{pic name="library" alt="" sizes="100vw" eager}}
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">Home</a> / Consult the Alchemist</p>
+    <h1 id="ph">Consult <span class="g">the Alchemist.</span></h1>
+    <p class="lede">Two ways to start. Send a quick note, or complete the full project brief. Either way, I read every message myself and reply with a clear next step.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="paths-h" style="padding-bottom:0">
+  <div class="wrap">
+    <h2 id="paths-h" class="sr-only">Choose how to start</h2>
+    <div class="paths2">
+      <div class="path2 on"><p class="k">Path 1 · about 2 minutes</p><h2>Start a conversation</h2><p>Just your name, how to reach you and a few lines about the idea. Perfect if you're still exploring.</p><a class="btn btn-gold btn-sm" href="#quick">Send a quick note</a></div>
+      <div class="path2"><p class="k">Path 2 · about 10 minutes</p><h2>Complete a project brief</h2><p>Five short steps covering your business, goals, design, technical needs, timeline and budget. Best when you're ready to scope.</p><a class="btn btn-line btn-sm" href="#brief">Open the project brief</a></div>
+    </div>
+    <form class="form-card" id="quick" action="https://formspree.io/f/xpqjvpjo" method="POST" aria-labelledby="quick-h" style="max-width:760px">
+      <h3 id="quick-h" style="font-size:1.25rem;margin-bottom:6px">Start a conversation</h3>
+      <p class="hint">A few details is plenty. You don't need a finalized budget or a full plan.</p>
+      <div class="row2"><div class="field"><label for="q-name">Your name</label><input id="q-name" name="name" type="text" maxlength="100" autocomplete="name" required></div><div class="field"><label for="q-email">Email</label><input id="q-email" name="email" type="email" maxlength="254" autocomplete="email" required></div></div>
+      <div class="field"><label for="q-subject">What do you need?</label><select id="q-subject" name="subject"><option>SaaS Application</option><option>Marketplace Platform</option><option>AI-Powered Tool</option><option>Mobile Web App</option><option>Dashboard / Admin System</option><option>Collaboration</option><option>Something else entirely</option></select></div>
+      <div class="field"><label for="q-msg">What are you thinking about building?</label><textarea id="q-msg" name="message" maxlength="4000" required></textarea></div>
+      <p class="hint">Please leave out passwords, health information and account numbers.</p>
+      <div aria-hidden="true" class="hp"><label>Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="_subject" value="New Client Inquiry">
+      <input type="hidden" name="_next" value="https://stackedalchemist.dev/sent/">
+      <div class="form-actions"><button type="submit" class="btn btn-gold">Send</button></div>
+    </form>
+  </div>
+</section>
+
+<section class="sec" id="brief" aria-labelledby="form-h">
+  <div class="wrap consult">
+    <div>
+      <h2 id="form-h" style="font-size:1.5rem;margin-bottom:14px">Project brief</h2>
+      <ol class="steps" role="list" aria-label="What the brief covers">
+        <li>1 · Client profile</li><li>2 · Project overview</li><li>3 · Design &amp; branding</li><li>4 · Technical</li><li>5 · Timeline &amp; budget</li>
+      </ol>
+      <div class="form-card">
+        <p>The project brief walks you through five short steps covering your business, goals, design, technical needs, timeline and budget. It takes about ten minutes, and you can skip anything you're unsure about.</p>
+        <p class="hint">Please don't include passwords, health information or financial account details. I'll ask for anything sensitive through a secure channel if it's ever needed.</p>
+        <div class="form-actions"><a class="btn btn-gold" href="/intake.html">Open the project brief</a></div>
+      </div>
+    </div>
+    <aside aria-label="What happens next">
+      <div class="side-card"><h3>What happens next</h3><ol><li>I read your brief myself.</li><li>I reply with questions, a rough scope and a suggested Blueprint option.</li><li>If we're a fit, you get a written quote with deliverables, fees and assumptions.</li><li>Nothing starts until you approve it.</li></ol></div>
+      <div class="side-card"><h3>I build it. You own it.</h3><p>Your domain, code, accounts and data. <a href="services.html">How ownership works</a></p></div>
+      <div class="side-card"><h3>Not a client inquiry?</h3><p>Want to help with the Mission or collaborate? <a href="mission.html#get-involved">Get involved here</a>.</p></div>
+    </aside>
+  </div>
+</section>

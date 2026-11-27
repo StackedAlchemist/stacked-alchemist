@@ -1,0 +1,73 @@
+<!-- {"title":"Arcane Ledger case study · The Forge","desc":"How Arcane Ledger was built: personal and household finance focused on what's left after bills, with file imports, budgets and a shared household ledger.","active":"forge"} -->
+
+<section class="page-hero" aria-labelledby="ph">
+  {{pic name="forge" alt="" sizes="100vw" eager}}
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">Home</a> / <a href="forge.html">The Forge</a> / Arcane Ledger</p>
+    <h1 id="ph">Arcane Ledger. <span class="g">What's left after the bills?</span></h1>
+    <p class="lede">A personal and household finance app that answers the question most budgeting tools bury: how much can I actually spend right now?</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px"><span class="chip c-beta">Public beta</span><span class="chip c-planned" style="color:var(--gold-hi)">Periodic development</span><span class="chip c-concept">Pricing not finalized</span></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sh-h">
+  <div class="wrap">
+    <h2 id="sh-h" class="sr-only">Screens</h2>
+    <div class="shots">
+      <figure>{{pic name="ledger-dashboard" alt="Dashboard: $1,202.58 left after bills and a safety buffer, a spending gauge, projected low point and upcoming bills" sizes="(max-width:600px) 100vw, 560px"}}<figcaption>Dashboard: what's left after bills and a safety buffer</figcaption></figure>
+      <figure>{{pic name="ledger-transactions" alt="Transactions: a record-entry form and a list of sample transactions with pending and posted states" sizes="(max-width:600px) 100vw, 340px"}}<figcaption>Transactions: pending vs posted</figcaption></figure>
+      <figure>{{pic name="ledger-budgets" alt="Budgets: monthly limits per category with spent amounts and status" sizes="(max-width:600px) 100vw, 340px"}}<figcaption>Budgets by category</figcaption></figure>
+      <figure>{{pic name="ledger-phone" alt="The dashboard on a phone" sizes="(max-width:600px) 60vw, 200px"}}<figcaption>Phone layout</figcaption></figure>
+    </div>
+    <p class="note-small">All screenshots: the app's built-in demo mode on sample data, captured offline from a local copy on Nov 26, 2026.</p>
+  </div>
+</section>
+
+<section class="sec sec-alt" aria-labelledby="st-h">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">The story</p><h2 id="st-h">Problem, people, <span class="g">solution.</span></h2></div></div>
+    <div class="cs-grid">
+      <div class="cs-block"><p class="k">The problem</p><h3>Balances lie</h3><p>A bank balance doesn't tell you what's already spoken for. Bills, budgets and pending charges make "how much do I have?" a different question from "how much can I spend?"</p></div>
+      <div class="cs-block"><p class="k">Who it's for</p><h3>Individuals and households</h3><p>People who want control of their own financial data, and couples or families who manage money together.</p></div>
+      <div class="cs-block"><p class="k">The solution</p><h3>Leftover first</h3><p>The dashboard leads with what's left after upcoming bills and a safety buffer, then shows the projected low point before the next payday.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="ft-h">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Features</p><h2 id="ft-h">What it does <span class="g">today.</span></h2></div><p>Features present in the current build and shown in the demo.</p></div>
+    <div class="cs-grid">
+      <div class="cs-block"><p class="k">Command</p><ul role="list"><li>Leftover-after-bills dashboard with a safety buffer</li><li>Projected low point and upcoming obligations</li><li>Transactions with pending and posted states</li></ul></div>
+      <div class="cs-block"><p class="k">Planning</p><ul role="list"><li>Monthly budgets per category with live status</li><li>Analytics: spending by category, income vs expenses</li><li>Bills and income calendar</li></ul></div>
+      <div class="cs-block"><p class="k">Your data</p><ul role="list"><li>Import CSV, OFX/QFX bank exports or JSON backups</li><li>Export CSV or a full JSON backup</li><li>Shared household ledger with real-time sync</li><li>Try-before-signup demo mode on sample data</li></ul></div>
+    </div>
+    <span class="rn">Premium tabs (Steward AI assistant, debt, credit, crypto and others) are left out until each is confirmed functionally complete. The "linking is optional" bank wording in the app needs checking: bank connection is on the roadmap, not confirmed live.</span>
+  </div>
+</section>
+
+<section class="sec sec-alt" aria-labelledby="tc-h">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Engineering</p><h2 id="tc-h">How it's <span class="g">built.</span></h2></div><p>A lightweight front end over managed back-end services, wrapped for Android.</p></div>
+    <div class="arch" aria-label="Architecture overview">
+      <div><b>Front end</b>HTML, CSS and vanilla JavaScript; Chart.js for charts</div>
+      <div><b>Identity and data</b>Firebase Authentication and Cloud Firestore, protected by security rules</div>
+      <div><b>Server logic</b>Firebase Cloud Functions (Node.js) for payments and AI features</div>
+      <div><b>Mobile</b>Capacitor wrapper with an Android build</div>
+    </div>
+    <div class="cs-grid" style="margin-top:16px">
+      <div class="cs-block release-hold"><p class="k">Engineering challenges</p><ul role="list"><li>Making file import work across bank export formats without a bank connection</li><li>Real-time sync for shared household ledgers</li><li>A demo mode that never saves sample data</li></ul></div>
+      <div class="cs-block"><p class="k">Current limitations</p><ul role="list"><li>Paid plans are coded but not activated</li><li>Android build needs real-device testing; no iOS build yet</li><li>Some premium sections are still being completed</li></ul></div>
+      <div class="cs-block"><p class="k">Commercial terms</p><p>Free public beta. Pricing isn't finalized and no paid plan is offered today.</p><span class="rn">Confirm before publishing. Challenges are drawn from project notes; Billy to confirm the ones worth telling.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="ev-h">
+  <div class="wrap">
+    <div class="ev-card"><p class="mono" style="color:var(--teal-text)">Evidence behind this page</p><h3 id="ev-h">Where each claim comes from</h3>
+      <ul role="list"><li>Features and stack: the project README, status notes (assessed July 2026) and package manifests</li><li>Screenshots: demo mode, sample data, captured with all back-end requests blocked</li><li>Availability and activity: owner decision record, Nov 25, 2026</li></ul>
+      <span class="rn">Two public URLs exist (thearcaneledger.com and the GitHub Pages address). Pick the canonical one before linking.</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:22px"><a class="btn btn-gold" href="https://stackedalchemist.github.io/arcane-ledger/">Try the demo</a><a class="btn btn-line" href="forge.html">Back to the Forge</a></div>
+  </div>
+</section>

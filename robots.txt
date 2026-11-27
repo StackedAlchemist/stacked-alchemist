@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /sanctum.html
+Disallow: /sent/
+
+Sitemap: https://stackedalchemist.dev/sitemap.xml

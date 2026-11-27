@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Get Involved · Stacked Alchemist LLC</title>
+ <meta name="description" content="Get involved with Stacked Alchemist LLC. Support the mission, collaborate, or reach out to Billy Williams directly." />
+
+ <link rel="canonical" href="https://stackedalchemist.dev/contact.html" />
+
+ <meta property="og:type" content="website" />
+ <meta property="og:site_name" content="Stacked Alchemist LLC" />
+ <meta property="og:title" content="Get Involved · Stacked Alchemist LLC" />
+ <meta property="og:description" content="Get involved with Stacked Alchemist LLC. Support the mission, collaborate, or reach out to Billy Williams directly." />
+ <meta property="og:url" content="https://stackedalchemist.dev/contact.html" />
+ <meta property="og:image" content="https://stackedalchemist.dev/images/contact.png" />
+
+ <meta name="twitter:card" content="summary_large_image" />
+ <meta name="twitter:title" content="Get Involved · Stacked Alchemist LLC" />
+ <meta name="twitter:description" content="Get involved with Stacked Alchemist LLC. Support the mission, collaborate, or reach out to Billy Williams directly." />
+ <meta name="twitter:image" content="https://stackedalchemist.dev/images/contact.png" />
+
+ <link rel="icon" href="/images/favicon.ico" />
+
+ <script type="application/ld+json">
+ {
+ "@context": "https://schema.org",
+ "@type": "ContactPage",
+ "@id": "https://stackedalchemist.dev/contact.html",
+ "name": "Get Involved · Stacked Alchemist LLC",
+ "url": "https://stackedalchemist.dev/contact.html",
+ "isPartOf": {
+ "@type": "WebSite",
+ "url": "https://stackedalchemist.dev/",
+ "name": "Stacked Alchemist LLC"
+ }
+ }
+ </script>
+
+ <link rel="stylesheet" href="shared.css" />
+ <link rel="stylesheet" href="pages.css" />
+</head>
+<body>
+ <canvas id="starfield" aria-hidden="true"></canvas>
+ <div class="nebula" aria-hidden="true"></div>
+ <div class="hex-grid" aria-hidden="true"></div>
+ <div class="vignette" aria-hidden="true"></div>
+ <div class="grain" aria-hidden="true"></div>
+
+ <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+ <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+ <nav class="site-nav" aria-label="Primary">
+ <a href="index.html" class="nav-logo">
+ <span class="nav-sigil" aria-hidden="true">⚗</span>
+ <div class="nav-wordmark">Stacked Alchemist<span>LLC · Est. 2026</span></div>
+ </a>
+ <div class="nav-links">
+ <a href="mission.html">Mission</a>
+ <a href="lab.html">The Laboratory</a>
+ <a href="about.html">About</a>
+ <a href="https://the-grimoire-vert.vercel.app" target="_blank" rel="noopener">The Grimoire</a>
+ <a href="contact.html" class="nav-cta active">Get Involved</a>
+ </div>
+ <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+ <span></span><span></span><span></span>
+ </button>
+ </nav>
+ <div class="mobile-nav" id="mobileNav">
+ <a href="mission.html">Mission</a>
+ <a href="lab.html">The Laboratory</a>
+ <a href="about.html">About</a>
+ <a href="https://the-grimoire-vert.vercel.app" target="_blank" rel="noopener">The Grimoire</a>
+ <a href="contact.html">Get Involved</a>
+ </div>
+
+ <header class="page-hero">
+ <div class="page-hero-inner">
+ <div class="eyebrow">Get Involved</div>
+ <h1 class="display display-xl">Who are you<br />reaching out as?</h1>
+ <p class="lede">Three doors. Find yours below.</p>
+ </div>
+ </header>
+
+ <div class="content-wide">
+
+ <div class="section-tabs reveal" id="tab-nav" role="tablist">
+ <button class="tab-btn active" data-tab="veteran" role="tab" aria-selected="true">🎖️ Veteran / Need Vault</button>
+ <button class="tab-btn" data-tab="client" role="tab" aria-selected="false">⚗ Potential Client</button>
+ <button class="tab-btn" data-tab="supporter" role="tab" aria-selected="false">🤝 Collaborator / Supporter</button>
+ </div>
+
+ <!-- TAB 1: VETERAN -->
+ <div class="tab-panel active reveal" id="tab-veteran" role="tabpanel">
+ <div class="contact-grid">
+ <div>
+ <div class="eyebrow teal">Vault Early Access</div>
+ <p class="info-blurb">You served. Or you're carrying something you've never been able to put anywhere safe. <strong>Vault is being built for you.</strong></p>
+ <p class="info-blurb">Free forever for veterans. Free for everyone on the basic tier. No credit card. No clinical intake. Just a private space that's yours.</p>
+ <div class="status-strip glass-card">
+ <div class="status-row"><div class="status-dot teal"></div>Vault is currently in development</div>
+ <div class="status-row"><div class="status-dot green"></div>Early access signups are open now</div>
+ <div class="status-row"><div class="status-dot green"></div>Veterans will be notified first at launch</div>
+ </div>
+ <div class="contact-detail">
+ <div class="detail-icon">📧</div>
+ <div><div class="detail-label">Email</div><div class="detail-value"><a href="mailto:hello@stackedalchemist.dev">hello@stackedalchemist.dev</a></div></div>
+ </div>
+ <div class="contact-detail">
+ <div class="detail-icon">📍</div>
+ <div><div class="detail-label">Location</div><div class="detail-value">Mesa, Arizona, US</div></div>
+ </div>
+ </div>
+ <div>
+ <div class="form-box glass-strong" style="border-color: rgba(0,240,208,0.2);">
+ <div id="ea-form-content">
+ <div class="form-title">🔒 Sign Up for Early Access</div>
+ <p class="form-sub teal">You served. This is the least we can do.</p>
+ <form action="https://formspree.io/f/xpqjvpjo" method="POST" id="ea-form">
+ <div class="form-row">
+ <div class="form-field">
+ <label for="ea-name">Your Name</label>
+ <input type="text" id="ea-name" name="name" maxlength="100" placeholder="First Last" required />
+ </div>
+ <div class="form-field">
+ <label for="ea-email">Email Address</label>
+ <input type="email" id="ea-email" name="email" maxlength="254" placeholder="you@email.com" required />
+ </div>
+ </div>
+ <div class="form-field">
+ <label for="ea-status">Are you a veteran or active military?</label>
+ <select id="ea-status" name="veteran_status" required>
+ <option value="" disabled selected>Select one</option>
+ <option value="veteran">Yes · Veteran</option>
+ <option value="active">Yes · Active Military</option>
+ <option value="supporter">No · I support the mission</option>
+ <option value="needed">No · but I need a space like this</option>
+ </select>
+ </div>
+ <div class="form-field">
+ <label for="ea-msg">Anything you want to share (optional)</label>
+ <textarea maxlength="4000" id="ea-msg" name="message" rows="3" placeholder="Your branch, what you're hoping Vault can do for you, anything at all..."></textarea>
+ </div>
+<div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;"><label>Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label></div>
+ <input type="hidden" name="_subject" value="Vault Early Access Signup" />
+ <input type="hidden" name="_next" value="https://stackedalchemist.dev/contact.html" />
+ <button type="submit" class="btn btn-teal btn-full" id="ea-submit">Sign Up for Early Access →</button>
+ <p class="form-note">Your information is never sold or shared. Only used to notify you at launch.</p>
+ </form>
+ </div>
+ <div class="success-msg" id="ea-success">
+ <div class="success-icon">🔒</div>
+ <div class="success-title">You're on the list.</div>
+ <div class="success-sub">We'll reach out when Vault launches.<br />Thank you for being here.</div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- TAB 2: CLIENT -->
+ <div class="tab-panel" id="tab-client" role="tabpanel">
+ <div class="contact-grid">
+ <div>
+ <div class="eyebrow">Client Work</div>
+ <p class="info-blurb">I take on <strong>select client projects</strong> alongside the mission work. Real applications, real systems, real shipping.</p>
+ <p class="info-blurb">If you have something that needs to be built, let's talk. Check the laboratory to see what I've already shipped.</p>
+ <div class="status-strip glass-card">
+ <div class="status-row"><div class="status-dot green"></div>Available for new projects</div>
+ <div class="status-row"><div class="status-dot gold"></div>Actively building Stacked Alchemist LLC</div>
+ <div class="status-row"><div class="status-dot green"></div>Open to collaborations</div>
+ </div>
+ <div class="contact-detail">
+ <div class="detail-icon">📧</div>
+ <div><div class="detail-label">Email</div><div class="detail-value"><a href="mailto:hello@stackedalchemist.dev">hello@stackedalchemist.dev</a></div></div>
+ </div>
+ <div class="contact-detail">
+ <div class="detail-icon">📍</div>
+ <div><div class="detail-label">Location</div><div class="detail-value">Mesa, Arizona, US</div></div>
+ </div>
+ <div class="social-title">Find Me Online</div>
+ <div class="social-links">
+ <a href="https://github.com/StackedAlchemist" target="_blank" rel="noopener" class="social-link glass-card">
+ <div class="social-badge">GH</div>
+ <div><div class="social-name">GitHub</div><div class="social-handle">@StackedAlchemist</div></div>
+ <div class="social-arrow">→</div>
+ </a>
+ <a href="https://www.linkedin.com/in/blwilliams83/" target="_blank" rel="noopener" class="social-link glass-card">
+ <div class="social-badge">LI</div>
+ <div><div class="social-name">LinkedIn</div><div class="social-handle">blwilliams83</div></div>
+ <div class="social-arrow">→</div>
+ </a>
+ <a href="lab.html" class="social-link glass-card">
+ <div class="social-badge">⚗</div>
+ <div><div class="social-name">The Laboratory</div><div class="social-handle">See what I've shipped</div></div>
+ <div class="social-arrow">→</div>
+ </a>
+ </div>
+ </div>
+ <div>
+ <div class="form-box glass-strong">
+ <div id="client-form-content">
+ <div class="form-title">⚗ Project Transmission</div>
+ <div class="form-sub">Every great build starts with a single message.</div>
+ <form action="https://formspree.io/f/xpqjvpjo" method="POST" id="client-form">
+ <div class="form-row">
+ <div class="form-field"><label>Your Name</label><input type="text" name="name" maxlength="100" placeholder="First and Last" required /></div>
+ <div class="form-field"><label>Email</label><input type="email" name="email" maxlength="254" placeholder="you@example.com" required /></div>
+ </div>
+ <div class="form-field">
+ <label>What do you need?</label>
+ <select name="subject">
+ <option>SaaS Application</option>
+ <option>Marketplace Platform</option>
+ <option>AI-Powered Tool</option>
+ <option>Mobile Web App</option>
+ <option>Dashboard / Admin System</option>
+ <option>Collaboration</option>
+ <option>Something else entirely</option>
+ </select>
+ </div>
+ <div class="form-field"><label>Tell me about the project</label><textarea maxlength="4000" name="message" placeholder="What you're building, your timeline, your vision. The more detail the better." required></textarea></div>
+<div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;"><label>Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label></div>
+ <input type="hidden" name="_subject" value="New Client Inquiry" />
+ <input type="hidden" name="_next" value="https://stackedalchemist.dev/contact.html" />
+ <button type="submit" class="btn btn-gold btn-full" id="client-submit">⚗ Start a Project</button>
+ <p class="form-note">Goes directly to my inbox · No commitment required</p>
+ </form>
+ </div>
+ <div class="success-msg" id="client-success">
+ <div class="success-icon">✦</div>
+ <div class="success-title">Transmission Sent</div>
+ <div class="success-sub">Your message is on its way.<br />I'll be in touch shortly.</div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- TAB 3: SUPPORTER -->
+ <div class="tab-panel" id="tab-supporter" role="tabpanel">
+ <div class="contact-grid">
+ <div>
+ <div class="eyebrow">Collaborators &amp; Supporters</div>
+ <p class="info-blurb">I'm not looking for corporations. I'm not looking for people who want to tell me how this should work.</p>
+ <p class="info-blurb"><strong>I'm looking for people who give a damn.</strong></p>
+ <p class="info-blurb">Board members. Grant writers. People with connections to the veteran community. Mental health professionals who believe in this approach. People who've been there and want to help build the thing that would've helped them.</p>
+ <div class="status-strip glass-card">
+ <div class="status-row"><div class="status-dot green"></div>501(c)(3) filing in progress</div>
+ <div class="status-row"><div class="status-dot teal"></div>Vault early access open now</div>
+ <div class="status-row"><div class="status-dot gold"></div>Seeking board members &amp; advisors</div>
+ </div>
+ <div class="contact-detail">
+ <div class="detail-icon">📧</div>
+ <div><div class="detail-label">Email</div><div class="detail-value"><a href="mailto:hello@stackedalchemist.dev">hello@stackedalchemist.dev</a></div></div>
+ </div>
+ <div class="social-title">Share the Mission</div>
+ <div class="social-links">
+ <a href="https://twitter.com/StckedAlchemist" target="_blank" rel="noopener" class="social-link glass-card">
+ <div class="social-badge">X</div>
+ <div><div class="social-name">Twitter / X</div><div class="social-handle">@StckedAlchemist</div></div>
+ <div class="social-arrow">→</div>
+ </a>
+ <a href="mission.html" class="social-link glass-card">
+ <div class="social-badge">⚗</div>
+ <div><div class="social-name">The Mission Page</div><div class="social-handle">Share it with someone who needs it</div></div>
+ <div class="social-arrow">→</div>
+ </a>
+ </div>
+ </div>
+ <div>
+ <div class="form-box glass-strong">
+ <div id="supporter-form-content">
+ <div class="form-title">🤝 Get Involved</div>
+ <div class="form-sub">Tell me who you are and how you want to help.</div>
+ <form action="https://formspree.io/f/xpqjvpjo" method="POST" id="supporter-form">
+ <div class="form-row">
+ <div class="form-field"><label>Your Name</label><input type="text" name="name" maxlength="100" placeholder="First and Last" required /></div>
+ <div class="form-field"><label>Email</label><input type="email" name="email" maxlength="254" placeholder="you@example.com" required /></div>
+ </div>
+ <div class="form-field">
+ <label>How do you want to help?</label>
+ <select name="involvement_type">
+ <option>Board Member / Advisor</option>
+ <option>Grant Writer</option>
+ <option>Mental Health Professional</option>
+ <option>Veteran Community Connection</option>
+ <option>General Supporter</option>
+ <option>I want to share the mission</option>
+ <option>Something else</option>
+ </select>
+ </div>
+ <div class="form-field"><label>Tell me more</label><textarea maxlength="4000" name="message" placeholder="Who you are, what you bring, why this mission matters to you." required></textarea></div>
+<div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;"><label>Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label></div>
+ <input type="hidden" name="_subject" value="Collaboration / Support Inquiry" />
+ <input type="hidden" name="_next" value="https://stackedalchemist.dev/contact.html" />
+ <button type="submit" class="btn btn-gold btn-full" id="supporter-submit">⚗ Reach Out</button>
+ <p class="form-note">No corporations. No egos. Just people who give a damn.</p>
+ </form>
+ </div>
+ <div class="success-msg" id="supporter-success">
+ <div class="success-icon">✦</div>
+ <div class="success-title">Message Received</div>
+ <div class="success-sub">I'll be in touch.<br />Thank you for giving a damn.</div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ </div>
+
+ <footer class="site-footer">
+ <div class="footer-glass">
+ <div class="footer-grid">
+ <div>
+ <div class="footer-brand">⚗ Stacked Alchemist LLC</div>
+ <div class="footer-meta">Est. 2026 · Mesa, Arizona<br /><a href="mailto:hello@stackedalchemist.dev">hello@stackedalchemist.dev</a></div>
+ </div>
+ <div>
+ <p class="footer-tagline">"Built from experience. Built for everyone."</p>
+ </div>
+ <div>
+ <div class="footer-col-title">Navigate</div>
+ <div class="footer-links">
+ <a href="mission.html">The Mission</a>
+ <a href="lab.html">The Laboratory</a>
+ <a href="about.html">About</a>
+ </div>
+ </div>
+ </div>
+ <div class="footer-bottom">
+ <div class="footer-copy">© <span data-year>2026</span> Stacked Alchemist LLC · All rights reserved</div>
+ <div class="footer-social">
+ <a href="https://github.com/StackedAlchemist" target="_blank" rel="noopener">GitHub</a>
+ <a href="https://www.linkedin.com/in/blwilliams83/" target="_blank" rel="noopener">LinkedIn</a>
+ </div>
+ </div>
+ </div>
+ </footer>
+
+ <script src="shared.js"></script>
+ <script>
+ // Tabs
+ const tabs = document.querySelectorAll('.tab-btn');
+ const panels = document.querySelectorAll('.tab-panel');
+ tabs.forEach(btn => {
+ btn.addEventListener('click', () => {
+ const target = btn.dataset.tab;
+ tabs.forEach(t => {
+ t.classList.remove('active');
+ t.setAttribute('aria-selected', 'false');
+ });
+ panels.forEach(p => p.classList.remove('active'));
+ btn.classList.add('active');
+ btn.setAttribute('aria-selected', 'true');
+ document.getElementById('tab-' + target).classList.add('active');
+ });
+ });
+
+ // Hash deep-links
+ function openFromHash() {
+ const hash = window.location.hash;
+ if (hash === '#early-access' || hash === '#veteran') {
+ tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+ panels.forEach(p => p.classList.remove('active'));
+ const btn = document.querySelector('[data-tab="veteran"]');
+ btn.classList.add('active');
+ btn.setAttribute('aria-selected', 'true');
+ document.getElementById('tab-veteran').classList.add('active');
+ } else if (hash === '#client') {
+ tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+ panels.forEach(p => p.classList.remove('active'));
+ const btn = document.querySelector('[data-tab="client"]');
+ btn.classList.add('active');
+ btn.setAttribute('aria-selected', 'true');
+ document.getElementById('tab-client').classList.add('active');
+ } else if (hash === '#supporter') {
+ tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+ panels.forEach(p => p.classList.remove('active'));
+ const btn = document.querySelector('[data-tab="supporter"]');
+ btn.classList.add('active');
+ btn.setAttribute('aria-selected', 'true');
+ document.getElementById('tab-supporter').classList.add('active');
+ }
+ }
+ openFromHash();
+ window.addEventListener('hashchange', openFromHash);
+ </script>
+</body>
+</html>

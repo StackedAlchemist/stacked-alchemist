@@ -1,0 +1,25 @@
+{
+  "site": "https://stackedalchemist.dev",
+  "creativeLabPublic": true,
+  "notice": {
+    "global": true,
+    "id": "active-alchemy-2026-11b",
+    "title": "Caution: Active Alchemy in progress",
+    "body": [
+      "Enter at your own curiosity. Expect spontaneous innovation, escaped ideas, unpredictable transformations and the occasional creative explosion.",
+      "Hard hats are optional. Curiosity is encouraged. Imagination is highly contagious."
+    ]
+  },
+  "forms": {
+    "earlyAccess": "https://formspree.io/f/xpqjvpjo",
+    "client": "https://formspree.io/f/xpqjvpjo",
+    "supporter": "https://formspree.io/f/xpqjvpjo"
+  },
+  "social": {
+    "github": "https://github.com/StackedAlchemist",
+    "linkedin": "https://www.linkedin.com/in/blwilliams83/"
+  },
+  "supporterOptionRenames": { "Board Member / Advisor": "Share Your Knowledge & Expertise" },
+  "supporterOptionRemove": ["Grant Writer"],
+  "_supporterOptionsDecided": "Founder decisions D8 and D9, Nov 27, 2026: no board or advisory positions exist; no grant-writer role until nonprofit formation is underway"
+}

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action https://formspree.io; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Arcane Ledger case study · The Forge</title>
+<meta name="description" content="How Arcane Ledger was built: personal and household finance focused on what's left after bills, with file imports, budgets and a shared household ledger.">
+<link rel="canonical" href="https://stackedalchemist.dev/forge/arcane-ledger/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stacked Alchemist">
+<meta property="og:title" content="Arcane Ledger case study · The Forge">
+<meta property="og:description" content="How Arcane Ledger was built: personal and household finance focused on what's left after bills, with file imports, budgets and a shared household ledger.">
+<meta property="og:url" content="https://stackedalchemist.dev/forge/arcane-ledger/">
+<meta property="og:image" content="https://stackedalchemist.dev/assets/img/og-default.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/images/favicon.ico" sizes="any">
+<link rel="preload" href="/assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/avif" imagesrcset="/assets/img/forge-800.avif 800w, /assets/img/forge-1600.avif 1280w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="/assets/css/site.min.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap nav">
+<a class="brand" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="#DFBF75" stroke-width="1.2"/><path d="M15 9h10M17 9v8l-6 11a3 3 0 0 0 2.6 4.4h12.8A3 3 0 0 0 29 28l-6-11V9" fill="none" stroke="#DFBF75" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.5 25h13" stroke="#B596EC" stroke-width="1.6"/></svg><span><b>STACKED ALCHEMIST</b><small>Never Finished. Always Evolving.</small></span></a>
+<nav aria-label="Primary"><ul class="nav-links" role="list"><li><a href="/">Home</a></li><li><a href="/services/">Services</a></li><li><a href="/forge/" aria-current="true">Forge</a></li><li><a href="/crew/">Crew</a></li><li><a href="/alchemist/">Alchemist</a></li><li><a href="/mission/">Mission</a></li><li><a href="/grimoire/">Grimoire</a></li><li><a class="nav-lab" href="/creative-lab/">Creative Lab</a></li></ul></nav>
+<a class="btn btn-gold btn-sm nav-consult" href="/consult/">Consult the Alchemist</a>
+<details class="menu"><summary><span class="bars" aria-hidden="true"></span><span class="lbl">Menu</span></summary>
+<nav class="menu-panel" aria-label="Mobile"><a href="/">Home<small>Start here</small></a><a href="/services/">Services<small>Websites, apps, automation, AI</small></a><a href="/forge/" aria-current="true">Forge<small>Products and case studies</small></a><a href="/crew/">Crew<small>How we build with AI</small></a><a href="/alchemist/">Alchemist<small>Founder and credentials</small></a><a href="/mission/">Mission<small>The vision and its initiatives</small></a><a href="/grimoire/">Grimoire<small>Writing archive</small></a><a href="/creative-lab/" class="nav-lab">Creative Lab<small>2D showroom, optional 3D</small></a><a href="https://alchemy-ai.dev/" class="nav-ext">Alchemy AI<small>Free AI learning site ↗</small></a><a class="btn btn-gold" href="/consult/">Consult the Alchemist</a></nav></details>
+</div></header>
+<aside class="notice" data-notice-id="active-alchemy-2026-11b" aria-labelledby="notice-h"><div class="wrap notice-in">
+<span class="notice-ic" aria-hidden="true"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="#DFBF75" stroke-width="1.2"/><path d="M15 9h10M17 9v8l-6 11a3 3 0 0 0 2.6 4.4h12.8A3 3 0 0 0 29 28l-6-11V9" fill="none" stroke="#DFBF75" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.5 25h13" stroke="#B596EC" stroke-width="1.6"/></svg></span>
+<div class="notice-txt"><p class="notice-h" id="notice-h">Caution: Active Alchemy in progress</p><p>Enter at your own curiosity. Expect spontaneous innovation, escaped ideas, unpredictable transformations and the occasional creative explosion.</p><p>Hard hats are optional. Curiosity is encouraged. Imagination is highly contagious.</p></div>
+<button type="button" class="notice-x" hidden aria-label="Dismiss the notice: Caution: Active Alchemy in progress">Dismiss</button>
+</div></aside>
+<script src="/assets/js/notice.js"></script>
+<main id="main">
+<section class="page-hero" aria-labelledby="ph">
+  <picture><source type="image/avif" srcset="/assets/img/forge-800.avif 800w, /assets/img/forge-1600.avif 1280w" sizes="100vw"><source type="image/webp" srcset="/assets/img/forge-800.webp 800w, /assets/img/forge-1600.webp 1280w" sizes="100vw"><img src="/assets/img/forge-1600.webp" width="1280" height="720" alt="" fetchpriority="high"></picture>
+  <div class="wrap">
+    <p class="crumbs"><a href="/">Home</a> / <a href="/forge/">The Forge</a> / Arcane Ledger</p>
+    <h1 id="ph">Arcane Ledger. <span class="g">What's left after the bills?</span></h1>
+    <p class="lede">A personal and household finance app that answers the question most budgeting tools bury: how much can I actually spend right now?</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px"><span class="chip c-beta">Public beta</span><span class="chip c-planned" style="color:var(--gold-hi)">Periodic development</span><span class="chip c-concept">Pricing not finalized</span></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sh-h">
+  <div class="wrap">
+    <h2 id="sh-h" class="sr-only">Screens</h2>
+    <div class="shots">
+      <figure><picture><source type="image/avif" srcset="/assets/img/ledger-dashboard-640.avif 640w, /assets/img/ledger-dashboard-1280.avif 1280w" sizes="(max-width:600px) 100vw, 560px"><source type="image/webp" srcset="/assets/img/ledger-dashboard-640.webp 640w, /assets/img/ledger-dashboard-1280.webp 1280w" sizes="(max-width:600px) 100vw, 560px"><img src="/assets/img/ledger-dashboard-1280.webp" width="1280" height="800" alt="Dashboard: $1,202.58 left after bills and a safety buffer, a spending gauge, projected low point and upcoming bills" loading="lazy" decoding="async"></picture><figcaption>Dashboard: what's left after bills and a safety buffer</figcaption></figure>
+      <figure><picture><source type="image/avif" srcset="/assets/img/ledger-transactions-480.avif 480w, /assets/img/ledger-transactions-600.avif 600w" sizes="(max-width:600px) 100vw, 340px"><source type="image/webp" srcset="/assets/img/ledger-transactions-480.webp 480w, /assets/img/ledger-transactions-600.webp 600w" sizes="(max-width:600px) 100vw, 340px"><img src="/assets/img/ledger-transactions-600.webp" width="600" height="760" alt="Transactions: a record-entry form and a list of sample transactions with pending and posted states" loading="lazy" decoding="async"></picture><figcaption>Transactions: pending vs posted</figcaption></figure>
+      <figure><picture><source type="image/avif" srcset="/assets/img/ledger-budgets-480.avif 480w, /assets/img/ledger-budgets-520.avif 520w" sizes="(max-width:600px) 100vw, 340px"><source type="image/webp" srcset="/assets/img/ledger-budgets-480.webp 480w, /assets/img/ledger-budgets-520.webp 520w" sizes="(max-width:600px) 100vw, 340px"><img src="/assets/img/ledger-budgets-520.webp" width="520" height="640" alt="Budgets: monthly limits per category with spent amounts and status" loading="lazy" decoding="async"></picture><figcaption>Budgets by category</figcaption></figure>
+      <figure><picture><source type="image/avif" srcset="/assets/img/ledger-phone-300.avif 300w, /assets/img/ledger-phone-600.avif 600w" sizes="(max-width:600px) 60vw, 200px"><source type="image/webp" srcset="/assets/img/ledger-phone-300.webp 300w, /assets/img/ledger-phone-600.webp 600w" sizes="(max-width:600px) 60vw, 200px"><img src="/assets/img/ledger-phone-600.webp" width="600" height="1000" alt="The dashboard on a phone" loading="lazy" decoding="async"></picture><figcaption>Phone layout</figcaption></figure>
+    </div>
+    <p class="note-small">All screenshots: the app's built-in demo mode on sample data, captured offline from a local copy on Nov 26, 2026.</p>
+  </div>
+</section>
+
+<section class="sec sec-alt" aria-labelledby="st-h">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">The story</p><h2 id="st-h">Problem, people, <span class="g">solution.</span></h2></div></div>
+    <div class="cs-grid">
+      <div class="cs-block"><p class="k">The problem</p><h3>Balances lie</h3><p>A bank balance doesn't tell you what's already spoken for. Bills, budgets and pending charges make "how much do I have?" a different question from "how much can I spend?"</p></div>
+      <div class="cs-block"><p class="k">Who it's for</p><h3>Individuals and households</h3><p>People who want control of their own financial data, and couples or families who manage money together.</p></div>
+      <div class="cs-block"><p class="k">The solution</p><h3>Leftover first</h3><p>The dashboard leads with what's left after upcoming bills and a safety buffer, then shows the projected low point before the next payday.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="ft-h">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Features</p><h2 id="ft-h">What it does <span class="g">today.</span></h2></div><p>Features present in the current build and shown in the demo.</p></div>
+    <div class="cs-grid">
+      <div class="cs-block"><p class="k">Command</p><ul role="list"><li>Leftover-after-bills dashboard with a safety buffer</li><li>Projected low point and upcoming obligations</li><li>Transactions with pending and posted states</li></ul></div>
+      <div class="cs-block"><p class="k">Planning</p><ul role="list"><li>Monthly budgets per category with live status</li><li>Analytics: spending by category, income vs expenses</li><li>Bills and income calendar</li></ul></div>
+      <div class="cs-block"><p class="k">Your data</p><ul role="list"><li>Import CSV, OFX/QFX bank exports or JSON backups</li><li>Export CSV or a full JSON backup</li><li>Shared household ledger with real-time sync</li><li>Try-before-signup demo mode on sample data</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-alt" aria-labelledby="tc-h">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Engineering</p><h2 id="tc-h">How it's <span class="g">built.</span></h2></div><p>A lightweight front end over managed back-end services, wrapped for Android.</p></div>
+    <div class="arch" aria-label="Architecture overview">
+      <div><b>Front end</b>HTML, CSS and vanilla JavaScript; Chart.js for charts</div>
+      <div><b>Identity and data</b>Firebase Authentication and Cloud Firestore, protected by security rules</div>
+      <div><b>Server logic</b>Firebase Cloud Functions (Node.js) for payments and AI features</div>
+      <div><b>Mobile</b>Capacitor wrapper with an Android build</div>
+    </div>
+    <div class="cs-grid" style="margin-top:16px">
+      <div class="cs-block"><p class="k">Current limitations</p><ul role="list"><li>Paid plans are coded but not activated</li><li>Android build needs real-device testing; no iOS build yet</li><li>Some premium sections are still being completed</li></ul></div>
+      <div class="cs-block"><p class="k">Commercial terms</p><p>Free public beta. Pricing isn't finalized and no paid plan is offered today.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="ev-h">
+  <div class="wrap">
+    <div class="ev-card"><p class="mono" style="color:var(--teal-text)">Evidence behind this page</p><h3 id="ev-h">Where each claim comes from</h3>
+      <ul role="list"><li>Features and stack: the project README, status notes (assessed July 2026) and package manifests</li><li>Screenshots: demo mode, sample data, captured with all back-end requests blocked</li><li>Availability and activity: owner decision record, Nov 25, 2026</li></ul></div>
+    <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:22px"><a class="btn btn-gold" href="https://stackedalchemist.github.io/arcane-ledger/">Try the demo</a><a class="btn btn-line" href="/forge/">Back to the Forge</a></div>
+  </div>
+</section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="#DFBF75" stroke-width="1.2"/><path d="M15 9h10M17 9v8l-6 11a3 3 0 0 0 2.6 4.4h12.8A3 3 0 0 0 29 28l-6-11V9" fill="none" stroke="#DFBF75" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.5 25h13" stroke="#B596EC" stroke-width="1.6"/></svg><span><b>STACKED ALCHEMIST</b><small>Est. 2026 · Mesa, Arizona</small></span></a>
+<p>Human vision. Artificial intelligence. Real engineering. Built for the ones who fell through the cracks.</p></div>
+<div><h2>Work</h2><ul role="list"><li><a href="/services/">Services</a></li><li><a href="/services/#blueprint">The Blueprint (Services)</a></li><li><a href="/forge/">The Forge</a></li><li><a href="/consult/">Consult the Alchemist</a></li></ul></div>
+<div><h2>People</h2><ul role="list"><li><a href="/crew/">The Crew</a></li><li><a href="/alchemist/">The Alchemist</a></li><li><a href="/alchemist/credentials/">Scholar's Archive</a></li><li><a href="/grimoire/">The Grimoire</a></li><li><a href="/mission/">The Mission</a></li></ul></div>
+<div><h2>Explore</h2><ul role="list"><li><a href="/grimoire/evolution/">Evolution Log</a></li><li><a href="https://alchemy-ai.dev/">Alchemy AI ↗</a></li><li><a href="/creative-lab/">Creative Lab</a></li><li><a href="/mission/#get-involved">Get Involved</a></li><li><a href="https://github.com/StackedAlchemist">GitHub</a></li><li><a href="https://www.linkedin.com/in/blwilliams83/">LinkedIn</a></li></ul></div>
+</div>
+<div class="foot-base"><span>© 2026 Stacked Alchemist LLC</span><span>Built with AI assistance and human review. Frank, Claude and Grok are AI systems, not employees.</span></div>
+</div></footer>
+</body>
+</html>
