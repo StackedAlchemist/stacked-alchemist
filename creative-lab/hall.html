@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
   <link rel="stylesheet" href="lab.css" />
   <link rel="stylesheet" href="site-header.css" />
+  <link rel="stylesheet" href="hall-loading.css" />
 </head>
 <body class="is-loading">
   <a class="skip-link" href="#lab-intro">Skip to the Creative Lab introduction</a>
@@ -58,6 +59,8 @@
     <button id="enter" class="enter-btn" type="button" disabled>
       <span class="enter-btn__ornament" aria-hidden="true"></span><span>Enter the Lab</span><span class="enter-btn__chev" aria-hidden="true">»</span>
     </button>
+    <!-- Loading progress (hall-gate.js), mirrored from #status, which stays the announcement for assistive tech -->
+    <div class="hall-progress" id="hall-progress" aria-hidden="true" hidden><div class="hall-progress__track"><span></span></div><p class="hall-progress__label">Opening the portal…</p></div>
     </div>
   </main>
 

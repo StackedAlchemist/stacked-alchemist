@@ -14,11 +14,20 @@ edit('index.html', 'For the ones who fell through the cracks, beginning with dis
      'The goal behind the business: a home for the ones who fell through the cracks, veterans and everyday people alike. Communities in all 50 states where people can live, rebuild and simply be themselves.')
 
 # Alchemist: why any of this exists (his order of priorities, in his terms)
+# Founder origin (Frank's revision of Claude's draft, approved by Billy, Nov 27): learning to code and providing for his
+# family came first and still come first; financial success is not apologized for; affordable development for the
+# little guy; the charitable vision grew afterward (music, a TV show, years of AI conversations); the nonprofit and
+# 50-state communities are the long-term goal, not yet reality. Full stories belong to the Grimoire origin series.
+edit('alchemist.html', '{{pic name="app-vault" alt="" sizes="(max-width:900px) 100vw, 600px"}}',
+     '{{pic name="forge" alt="" sizes="(max-width:900px) 100vw, 600px"}}')
 edit('alchemist.html', '<h2 id="why-h">Built for the ones who <span class="g">fell through the cracks.</span></h2>',
-     '<h2 id="why-h">Built for my family. <span class="g">Building toward something bigger.</span></h2>')
+     '<h2 id="why-h">It started with a <span class="g">Udemy course.</span></h2>')
 edit('alchemist.html', "<p>Most of us carry things we never talk about, because there's nowhere safe to put them. That's why I'm working toward a place for displaced veterans to live and rebuild, why I'm rebuilding Vault along the way, and why the products I build fund that mission. It's also how I take care of my family. Both things are true.</p>",
-     "<p>First and foremost, Stacked Alchemist is how I provide for my family. It's also my answer to an industry that prices ordinary people out: if you aren't comfortable building with AI yourself and can't afford a big agency, you should still be able to get something good built.</p>\n"
-     "      <p>The end goal is bigger than the business. Most of us carry things we never talk about, because there's nowhere safe to put them. I've watched veterans get left by the wayside, and I've seen how hard it is to climb back without an address or a chance to learn new skills. One day I want to start a nonprofit and build communities in every state where people who fell through the cracks, veterans and everyday people alike, have a safe place to live and simply be themselves. Vault is part of that path, and the work I do here is how I'll get there.</p>")
+     "<p>Several years ago, I began teaching myself to code because I wanted to build websites and applications of my own. More importantly, I wanted a better financial future for my family. I was tired of living paycheck to paycheck. That is still my first motivation, and I fully intend for Stacked Alchemist to be a successful business.</p>\n"
+     "      <p>As I kept learning and building with artificial intelligence, I realized how much more was possible, and how many people can't afford what traditional development companies charge. So I want to give individuals and small businesses another option: honest, affordable development without unnecessary corporate overhead, artificial dependency or barriers to ownership.</p>\n"
+     "      <p>Somewhere along the way, a bigger question emerged: if this actually takes off, who could I help? Inspiration came from unexpected places. A Five Finger Death Punch video got me thinking about veterans. The Walking Dead got me thinking about what a real community could look like. Years of conversations with my AI collaborators kept the ideas growing, until one community became a dream for all fifty states.</p>\n"
+     "      <p>My long-term goal is to establish a separate nonprofit and, when it is financially and operationally feasible, pursue 501(c)(3) recognition and develop communities across the United States: places where people can feel safe, find stability, rebuild their lives and simply be themselves. We are not there yet. For now, I am building a business, supporting my family and creating opportunities for others through technology. If that brings the success I am working toward, I intend to put it to good use.</p>\n"
+     "      <p class=\"why-close\">Stacked Alchemist is where the journey begins. <a href=\"mission.html\">The Mission</a> is where I hope it leads.<br><span>Never Finished. Always Evolving.</span></p>")
 
 # Mission: the business funds the goal; the goal is homes in all 50 states
 M = 'mission.html'

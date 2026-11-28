@@ -49,13 +49,17 @@ const unobscured = (p, sel) => p.$eval(sel, (el) => { const r = el.getBoundingCl
   const oldHall = show('index.html'), hall = fs.readFileSync(path.join(ROOT, 'creative-lab/hall.html'), 'utf8');
   const csp = (h) => (h.match(/Content-Security-Policy"\s+content="([^"]+)"/) || [])[1];
   ok('static', 'hall.html keeps the original 3D page CSP exactly', csp(hall) && csp(hall) === csp(oldHall), csp(hall));
-  const strip = (h) => h.replace(/\r/g, '').replace(/\s*<link rel="stylesheet" href="site-header\.css" \/>/, '')
+  const strip = (h) => h.replace(/\r/g, '').replace(/\s*<link rel="stylesheet" href="site-header\.css" \/>/, '').replace(/\s*<link rel="stylesheet" href="hall-loading\.css" \/>/, '')
+    .replace(/\s*<!-- Loading progress[^>]*-->\s*<div class="hall-progress"[\s\S]*?<\/p><\/div>/, '')
     .replace(/\s*<!-- The main site's menu:[^>]*-->\s*<!-- site-menu:start -->[\s\S]*?<!-- site-menu:end -->/, '').replace(/<a[^>]*href="(?:gallery|index)\.html"[^>]*>[\s\S]*?<\/a>/g, 'A').replace(/<title>[^<]*<\/title>/, 'T').replace(/<!-- [^>]*not indexed\. -->/i, 'C').replace(/<span class="lab-badge">[^<]*<\/span>/, 'B')
     .replace(/<!-- build\/lab\.js = [^>]*-->\s*<script type="module" src="build\/lab\.js"><\/script>|<!-- hall-gate\.js checks[\s\S]*?-->\s*<script src="hall-gate\.js"><\/script>/, 'S');
   ok('static', 'hall.html differs from the old 3D page only in its 2D links, title, comments, beta badge and the gated script', strip(hall) === strip(oldHall));
   ok('static', 'hall.html header carries the beta label (G-04)', hall.includes('<span class="lab-badge">Creative Lab · Beta · 3D testing in progress</span>'));
   const gate = fs.readFileSync(path.join(ROOT, 'creative-lab/hall-gate.js'), 'utf8');
-  ok('static', 'hall-gate.js loads build/lab.js only after a WebGL 2 check, and makes no other request (G-01)', /getContext\('webgl2'\)/.test(gate) && /s\.src = 'build\/lab\.js'/.test(gate) && !/(fetch|XMLHttpRequest|sendBeacon|import\(|Storage)/.test(gate));
+  const okBranch = gate.indexOf('if (webgl2())');
+  ok('static', 'hall-gate.js requests only the hall model and bundle, and only after the WebGL 2 check (G-01)', /getContext\('webgl2'\)/.test(gate)
+    && okBranch > 0 && gate.indexOf("s.src = 'build/lab.js'") > okBranch && gate.indexOf("pl.href = 'assets/hall/hallway.meshopt.glb'") > okBranch
+    && !/(fetch\(|XMLHttpRequest|sendBeacon|import\(|Storage)/.test(gate));
   const idx = fs.readFileSync(path.join(ROOT, 'creative-lab/index.html'), 'utf8');
   ok('static', '2D Lab CSP allows same-origin script only; no connect, frames or forms', /script-src 'self';/.test(idx) && /connect-src 'none'/.test(idx) && /frame-src 'none'/.test(idx) && /form-action 'none'/.test(idx) && !/unsafe/.test(csp(idx)));
   ok('static', '2D Lab has no link or preload to any 3D asset (only its own fonts are preloaded)', !/(build\/lab\.js|assets\/hall|\.glb|\.hdr|modulepreload|rel="prefetch")/.test(idx) && [...idx.matchAll(/<link rel="preload"[^>]*>/g)].every((m) => /as="font"/.test(m[0])));
@@ -200,6 +204,23 @@ for (const width of [1280, 390]) { // inside the hall, at a display: "Return to 
   const f = await p2.evaluate(() => ({ err: window.__lab.error, shown: !document.getElementById('recovery').hidden, links: [...document.querySelectorAll('#recovery a')].map((a) => a.getAttribute('href') + ' ' + a.textContent) }));
   ok('3d-fail', 'model download fails: the recovery dialog offers "Return to the 2D Lab"', !!f.err && f.shown && f.links.includes('index.html Return to the 2D Lab'), f);
   await c2.close();
+}
+
+// ---------------------------------------------------------------- 3D hall loading experience
+{
+  const ctx = await ctxFor(1280); const { p, log } = await page(ctx);
+  let glbHits = 0;
+  await p.route('**/assets/hall/hallway.meshopt.glb', async (r) => { glbHits++; await new Promise((res) => setTimeout(res, 1500)); r.continue(); });
+  await p.goto(LAB + 'hall.html', { waitUntil: 'domcontentloaded' });
+  await p.waitForTimeout(700);
+  const during = await p.evaluate(() => { const g = document.getElementById('hall-progress'); return { shown: !g.hidden && g.getBoundingClientRect().height > 0, label: g.querySelector('p').textContent }; });
+  ok('3d-loading', 'while the hall downloads, a visible progress bar says "Opening the portal"', during.shown && /^Opening the portal/.test(during.label), during);
+  await labReady(p);
+  const after = await p.evaluate(() => ({ hidden: document.getElementById('hall-progress').hidden, ready: window.__lab.ready }));
+  ok('3d-loading', 'the progress bar is gone once the hall is ready', after.hidden && after.ready, after);
+  ok('3d-loading', 'the model is requested exactly once (the early preload is reused, not doubled)', glbHits === 1, glbHits);
+  ok('3d-loading', 'no console errors (including unused-preload warnings treated as errors)', !log.errors.length, log.errors);
+  await ctx.close();
 }
 
 // ---------------------------------------------------------------- the main site's header and menu in the Lab

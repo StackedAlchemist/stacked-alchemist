@@ -771,3 +771,7 @@ main:has(#gf-mission:checked) .posts:not(:has(.post[data-cat~=mission])) .grim-e
 .pillars.crisis .crisis-act{font:600 17px/1.35 var(--body);color:var(--ivory)}
 .pillars.crisis a{color:var(--gold-hi)}
 .pillars.crisis .urgent{border-top-color:#E07A7A}
+
+/* Alchemist: the origin story's closing line (Nov 27) */
+.why-close{margin-top:18px;font-family:var(--display);font-size:1.05rem;color:var(--ivory)}
+.why-close span{display:inline-block;margin-top:6px;color:var(--gold-hi);letter-spacing:.06em}
